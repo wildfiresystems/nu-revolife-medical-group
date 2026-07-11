@@ -29,7 +29,7 @@ section{padding:110px 0}.sectionHead{display:grid;grid-template-columns:1fr 1fr;
 footer{padding:50px 0;background:#0d0b08;color:#b8ad9f}.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:50px}.foot h3{color:#fff;font-size:28px}.foot p{font-size:12px;line-height:1.7}.disclaimer{border-top:1px solid rgba(255,255,255,.1);margin-top:30px;padding-top:24px;font-size:10px;line-height:1.6;color:#8f8578}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.show{opacity:1;transform:none}
 .goldOrb{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(213,173,100,.2),transparent 68%);filter:blur(4px);animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-25px) translateX(10px)}}
-@media(max-width:900px){.links a:not(.btn){display:none}.hero{grid-template-columns:1fr}.heroCopy{padding:80px 24px 55px}.heroMedia{min-height:58vh}.sectionHead,.memberBox,.productGrid,.foot{grid-template-columns:1fr}.serviceGrid,.cards{grid-template-columns:1fr 1fr}.system{grid-template-columns:1fr;gap:16px}.arrow{transform:rotate(90deg)}section{padding:78px 0}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.heroCopy{padding:80px 24px 55px}.heroMedia{min-height:58vh}.sectionHead,.memberBox,.productGrid,.foot{grid-template-columns:1fr}.serviceGrid,.cards{grid-template-columns:1fr 1fr}.system{grid-template-columns:1fr;gap:16px}.arrow{transform:rotate(90deg)}section{padding:78px 0}}
 @media(max-width:600px){.wrap{width:min(100% - 28px,1180px)}.navin{height:66px}.brand{font-size:16px}.nav .btn{padding:11px 12px;font-size:9px}.hero{padding-top:66px}.hero h1{font-size:52px}.heroMedia{min-height:480px}.sectionHead{gap:20px}.serviceGrid,.cards,.benefits{grid-template-columns:1fr}.card{min-height:auto}.memberBox{gap:40px}.productGrid{gap:35px}}
 
 .stories{background:linear-gradient(180deg,#fbf8f1,#f5ecdc);padding:90px 0}.stories .wrap{opacity:1!important;transform:none!important}.storyLogo{text-align:center;margin-bottom:18px}.storyLogo img{width:min(310px,72vw);height:95px;object-fit:contain}.storyIntro{text-align:center;max-width:760px;margin:0 auto}.storyIntro h2{font-size:clamp(42px,5vw,72px);line-height:1;margin:12px 0 18px}.storyIntro p{color:var(--muted)}.storyGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}.storyCard{appearance:none;border:1px solid var(--line);background:#fff;padding:0;text-align:left;cursor:pointer;overflow:hidden;transition:.35s;color:var(--ink)}.storyCard:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(78,53,18,.12);border-color:var(--gold)}.storyThumb{height:300px;overflow:hidden;background:#111}.storyThumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:.5s}.storyCard:hover img{transform:scale(1.025)}.storyMeta{padding:20px}.storyMeta span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}.storyMeta h3{font-size:23px;margin:12px 0 20px}.storyMeta b{font-size:9px;letter-spacing:.1em;text-transform:uppercase}.storyNote{max-width:900px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:10px}.storyModal{position:fixed;inset:0;z-index:100;background:rgba(20,15,9,.72);backdrop-filter:blur(12px);display:none;place-items:center;padding:24px}.storyModal.open{display:grid}.modalPanel{width:min(960px,96vw);max-height:88vh;background:#fffaf1;display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.35)}.modalImage{background:#111;overflow:auto;text-align:center}.modalImage img{max-width:100%;display:block;margin:auto}.modalCopy{padding:50px;position:relative;display:flex;flex-direction:column;justify-content:center}.modalCopy h3{font-size:42px;margin:14px 0}.modalCopy p{color:var(--muted);font-size:13px}.modalClose{position:absolute;right:18px;top:14px;border:0;background:none;font-size:34px;cursor:pointer;color:var(--ink)}@media(max-width:900px){.storyGrid{grid-template-columns:1fr 1fr}.modalPanel{grid-template-columns:1fr;overflow:auto}.modalImage{max-height:55vh}.modalCopy{padding:30px}}@media(max-width:600px){.storyGrid{grid-template-columns:1fr}.storyThumb{height:250px}.stories{padding:70px 0}}
@@ -116,6 +116,40 @@ details[open] summary:after{content:"+";transform:rotate(45deg)}
 .poster,.card,.benefit,.storyCard,.layer{opacity:1;transform:none}
 .productList div{opacity:1;transform:none}
 .heroGlow,.heroSheen:after{animation:none}
+}
+
+/* ===== mobile hamburger menu ===== */
+.navBurger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:38px;height:38px;border:0;background:none;cursor:pointer;flex-shrink:0}
+.navBurger span{display:block;width:22px;height:2px;background:var(--ink);transition:transform .3s ease,opacity .3s ease}
+.navBurger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.navBurger.open span:nth-child(2){opacity:0}
+.navBurger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){
+  .navBurger{display:flex}
+  .links{
+    position:fixed;
+    top:0;left:0;right:0;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    background:var(--ivory);
+    padding-top:76px;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    pointer-events:none;
+    transition:max-height .4s var(--ease,ease),opacity .3s ease;
+    z-index:40;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+  }
+  .links.open{max-height:100vh;opacity:1;pointer-events:auto;overflow-y:auto}
+  .links a:not(.btn){display:block !important;padding:16px 24px;border-bottom:1px solid var(--line);font-size:13px}
+  .links a.btn{margin:10px 24px;width:auto !important}
+  .navin{position:relative}
+}
+@media(max-width:600px){
+  .navin{height:66px}
+  .links{padding-top:66px}
 }
 </style>
 <style>/* NU VIP MEMBERSHIP UPDATE */
@@ -326,6 +360,13 @@ nav a[class*="brand"], nav a[class*="logo"]{
   text-align:center !important;
   line-height:1.15 !important;
 }
+@media(max-width:900px){
+  .nav .links > a.btn{
+    width:100% !important;
+    min-width:0 !important;
+  }
+}
+</style>
 
 <style>
 /* Match JOIN NU VIP to the BOOK CONSULTATION navigation CTA */
@@ -350,12 +391,12 @@ nav a[class*="brand"], nav a[class*="logo"]{
 
 </head>
 <body>
-<nav class="nav"><div class="wrap navin"><div class="brand nu-brand-lockup"><img class="nu-header-logo-force" src="assets/nu-header-logo.png" alt="NU Revolife logo"><div class="nu-brand-text">NU <span>REVOLIFE</span> MEDICAL GROUP</div></div><div class="links"><a href="#treatments">Treatments</a><a href="#programs">Programs</a><a href="#membership">Membership</a><a href="https://www.nurevolife.com">Products</a><a class="btn ghost" href="#partnership">Partner With Us</a><a class="btn" href="https://form.jotform.com/261910098730053">Book Consultation</a><a class="btn nu-vip-nav-btn" href="https://www.nurevolife.com">JOIN NU VIP</a></div></div></nav>
+<nav class="nav"><div class="wrap navin"><div class="brand nu-brand-lockup"><img class="nu-header-logo-force" src="assets/nu-header-logo.png" alt="NU Revolife logo"><div class="nu-brand-text">NU <span>REVOLIFE</span> MEDICAL GROUP</div></div><div class="links" id="navLinks"><a href="#treatments">Treatments</a><a href="#programs">Programs</a><a href="#membership">Membership</a><a href="https://app.nurevolife.com/">Products</a><a class="btn ghost" href="#partnership">Partner With Us</a><a class="btn" href="https://form.jotform.com/261910098730053">Book Consultation</a><a class="btn nu-vip-nav-btn" href="https://app.nurevolife.com/">JOIN NU VIP</a></div><button class="navBurger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div></nav>
 
 <header class="hero">
 <div class="heroCopy"><div class="goldOrb"></div><div class="eyebrow">Private physician-led practice · Quezon City</div><h1 id="heroH1">Advanced Wellness.<br>Private Access.<br><em>Personalized Care.</em></h1><p>A private, appointment-based medical and wellness experience bringing together aesthetic medicine, personalized clinical programs, and the wider NU Revolife plant stem cell wellness ecosystem.</p><div class="heroPillars"><span>Clinical Wellness</span><i></i><span>Aesthetic Medicine</span><i></i><span>Plant Stem Cell Wellness</span></div><div class="actions"><a class="btn" href="https://form.jotform.com/261910098730053">Book an Appointment</a><a class="btn ghost" href="https://www.jotform.com/build/261910744172051">APPLY FOR CLINIC EXCLUSIVE MEMBERSHIP</a>
-              <a href="https://www.nurevolife.com" class="btn btn-outline hero-products-btn">SHOP NU REVOLIFE PRODUCTS</a>
-<a href="https://www.nurevolife.com" class="btn btn-outline">JOIN NU REVOLIFE VIP REBATES PROGRAM</a></div><div class="hours">2:00 PM–2:00 AM &nbsp; · &nbsp; By appointment only</div></div>
+              <a href="https://app.nurevolife.com/" class="btn btn-outline hero-products-btn">SHOP NU REVOLIFE PRODUCTS</a>
+<a href="#vip-membership" class="btn btn-outline">JOIN NU REVOLIFE VIP REBATES PROGRAM</a></div><div class="hours">2:00 PM–2:00 AM &nbsp; · &nbsp; By appointment only</div></div>
 <div class="heroMedia"><img src="assets/hero.png" alt="NU Revolife clinic experience"><div class="heroGlow"></div><div class="heroSheen"></div><div class="floatSeal">The NU Revolife<br><strong>Clinic Experience</strong></div></div>
 </header>
 
@@ -391,14 +432,14 @@ nav a[class*="brand"], nav a[class*="logo"]{
 
 <section id="membership" class="membership"><div class="wrap memberBox reveal"><div><div class="eyebrow">NU Exclusive Membership</div><h2>Private Care.<br>Better Access.<br>Exclusive NU Privileges.</h2><p>Extended clinic hours and appointment-based access for clients who prefer a more private, structured NU Revolife experience.</p><a class="btn" href="https://www.jotform.com/build/261910744172051">Apply for Clinic Membership</a></div><div class="benefits"><div class="benefit">Priority appointment access</div><div class="benefit">Exclusive member treatment packages</div><div class="benefit">Selected treatment access</div><div class="benefit">Structured wellness programs</div><div class="benefit">Member product packages</div><div class="benefit">Progress monitoring</div><div class="benefit">Selected VIP privileges</div><div class="benefit">Private appointment-led experience</div></div></div></section>
 
-<section id="products" class="products"><div class="wrap productGrid reveal"><div class="productImage"><img src="assets/products.png" alt="NU Revolife products"></div><div class="productCopy"><div class="eyebrow">NU Revolife International</div><h2>Continue Your NU Revolife Journey.</h2><p>Explore selected NU Revolife product lines and access available product and VIP pathways.</p><div class="productList"><div>NU Revolife Plant Stem Cell Dietary Supplement Powder</div><div>D'Vine Serum</div><div>D'Vine Glow Soap</div></div><p>Order NU Revolife products or sign up to access VIP perks, product privileges and selected NU opportunities.</p><div class="actions"><a class="btn" href="#book">Order Now</a><a class="btn ghost" href="https://www.nurevolife.com">Sign Up for VIP Perks</a></div></div></div></section><section id="vip-membership" class="section nu-vip-membership">
+<section id="products" class="products"><div class="wrap productGrid reveal"><div class="productImage"><img src="assets/products.png" alt="NU Revolife products"></div><div class="productCopy"><div class="eyebrow">NU Revolife International</div><h2>Continue Your NU Revolife Journey.</h2><p>Explore selected NU Revolife product lines and access available product and VIP pathways.</p><div class="productList"><div>NU Revolife Plant Stem Cell Dietary Supplement Powder</div><div>D'Vine Serum</div><div>D'Vine Glow Soap</div></div><p>Order NU Revolife products or sign up to access VIP perks, product privileges and selected NU opportunities.</p><div class="actions"><a class="btn" href="https://app.nurevolife.com/">Order Now</a><a class="btn ghost" href="https://app.nurevolife.com/">Sign Up for VIP Perks</a></div></div></div></section><section id="vip-membership" class="section nu-vip-membership">
 <div class="container"><div class="section-head"><span class="eyebrow">NU REVOLIFE PRODUCTS</span>
 <h2>NU Revolife VIP Membership</h2>
 <p>For NU Revolife product customers seeking access to eligible VIP product privileges, selected discounts, rebates, and member benefits across the NU product ecosystem.</p></div>
 <div class="vip-membership-card"><div><span class="eyebrow">JOIN NU REVOLIFE VIP</span>
 <h3>Enjoy VIP pricing. Earn eligible rebates. Grow your NU Revolife community.</h3>
 <p>Become part of the NU Revolife VIP community and enjoy exclusive member pricing, real-time product rebates, and access to our rewards and loyalty ecosystem. VIP members receive a personal referral link and can earn eligible rewards from purchases made through their subscription network. As your community grows, you may unlock additional loyalty levels, rewards, and exclusive incentive programs.</p></div>
-<a href="https://www.nurevolife.com" class="btn btn-primary">APPLY FOR NU VIP</a></div></div></section>
+<a href="https://app.nurevolife.com/" class="btn btn-primary">APPLY FOR NU VIP</a></div></div></section>
 
 <section class="real-user-founder" aria-label="NU Revolife founder and real user" style="padding:52px 24px;">
   <div class="wrap reveal" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:58px;max-width:1080px;margin:0 auto;">
@@ -469,6 +510,23 @@ if(heroImg) requestAnimationFrame(heroLoop);
 /* nav shrink on scroll */
 const navEl=document.querySelector('.nav');
 window.addEventListener('scroll',()=>{ navEl.classList.toggle('scrolled', window.scrollY>10); }, {passive:true});
+
+/* mobile hamburger menu */
+(function(){
+  const burger=document.getElementById('navBurger');
+  const links=document.getElementById('navLinks');
+  if(!burger||!links) return;
+  function closeMenu(){ burger.classList.remove('open'); links.classList.remove('open'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  function toggleMenu(){
+    const isOpen=links.classList.toggle('open');
+    burger.classList.toggle('open',isOpen);
+    burger.setAttribute('aria-expanded', isOpen?'true':'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  }
+  burger.addEventListener('click', toggleMenu);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', ()=>{ if(window.innerWidth>900) closeMenu(); });
+})();
 
 /* kinetic hero headline */
 (function(){
